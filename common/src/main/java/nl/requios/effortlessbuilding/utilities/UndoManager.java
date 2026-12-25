@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import nl.requios.effortlessbuilding.Constants;
+import nl.requios.effortlessbuilding.compat.opac.OPACIntegration;
+import nl.requios.effortlessbuilding.config.ServerConfig;
 
 import java.util.*;
 
@@ -102,6 +104,7 @@ public class UndoManager {
                 // Only restore if the position is still air (nobody built there since)
                 if (!oldState.isAir() && newState.isAir()) {
                     if (!currentState.isAir()) continue; // someone placed something here, skip
+                    if (!claimAllowsPlacement(level, player, pos, oldState)) continue; // claim denies restoring this block
                     Item requiredItem = oldState.getBlock().asItem();
                     if (requiredItem != net.minecraft.world.item.Items.AIR
                             && InventoryHelper.findTotalItemsInInventory(player, requiredItem) > 0) {
@@ -115,6 +118,7 @@ public class UndoManager {
             }
 
             // Creative or replace-mode changes: just restore
+            if (!claimAllowsPlacement(level, player, pos, oldState)) continue; // claim denies restoring this block
             level.setBlock(pos, oldState, 3);
             restored++;
         }
@@ -159,6 +163,7 @@ public class UndoManager {
                 // Redoing a placement: need to consume the item to place the block
                 if (!newState.isAir() && oldState.canBeReplaced()) {
                     if (!currentState.equals(oldState)) continue;
+                    if (!claimAllowsPlacement(level, player, pos, newState)) continue; // claim denies re-placing this block
                     Item requiredItem = newState.getBlock().asItem();
                     if (requiredItem != net.minecraft.world.item.Items.AIR
                             && InventoryHelper.findTotalItemsInInventory(player, requiredItem) > 0) {
@@ -181,6 +186,7 @@ public class UndoManager {
             }
 
             // Creative or replace-mode changes: just reapply
+            if (!claimAllowsPlacement(level, player, pos, newState)) continue; // claim denies re-placing this block
             level.setBlock(pos, newState, 3);
             reapplied++;
         }
@@ -210,6 +216,18 @@ public class UndoManager {
     // -------------------------------------------------------------------------
     // Internal helpers
     // -------------------------------------------------------------------------
+
+    /**
+     * Whether restoring {@code state} at {@code pos} counts as a placement that claim protection
+     * allows. Restoring air (undoing a placement) is never denied; with OPAC absent or
+     * {@code enforceClaimAccess} off everything is allowed, so behavior is unchanged.
+     */
+    private static boolean claimAllowsPlacement(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state) {
+        if (state.isAir()) return true;
+        if (!ServerConfig.INSTANCE.enforceClaimAccess) return true;
+        if (!OPACIntegration.isAvailable()) return true;
+        return !OPACIntegration.isPlaceDenied(player, level, pos, state);
+    }
 
     /**
      * Give the player one block item corresponding to the given block state.

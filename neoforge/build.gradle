@@ -8,6 +8,7 @@ sourceSets {
     gametest {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
+        compileClasspath += sourceSets.main.compileClasspath
     }
 }
 
