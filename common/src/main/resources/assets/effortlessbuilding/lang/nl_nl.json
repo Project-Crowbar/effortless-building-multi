@@ -101,6 +101,7 @@
   "effortlessbuilding.message.too_hard": "Sommige blokken overschreden de maximale hardheid",
   "effortlessbuilding.message.protected_tile_entity": "Sommige blokken waren beschermd (blokentiteiten)",
   "effortlessbuilding.message.world_border": "Sommige blokken bevinden zich buiten de wereldgrens of bouwdhoogte",
+  "effortlessbuilding.message.claim_denied": "Claimbescherming blokkeerde de plaatsing",
   "effortlessbuilding.message.not_operator": "Je moet operator zijn om de serverconfiguratie te wijzigen",
   "effortlessbuilding.message.welcome_message": "Bedankt voor het gebruiken van Effortless Building! Houd %s ingedrukt om het bouwmenu te openen.",
   "effortlessbuilding.message.build_mode_hint": "Je hebt een bouwmodus geactiveerd! Houd een blok in je hand en klik met de rechtermuisknop om de beginpositie te kiezen. Richt op een andere plek en klik opnieuw met de rechtermuisknop om de vorm te bouwen. Houd %s ingedrukt en selecteer Uitgeschakeld om de bouwmodus uit te schakelen.",

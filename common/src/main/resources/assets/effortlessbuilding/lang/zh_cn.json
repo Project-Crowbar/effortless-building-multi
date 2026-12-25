@@ -101,6 +101,7 @@
   "effortlessbuilding.message.too_hard": "部分方块超过了最大硬度限制",
   "effortlessbuilding.message.protected_tile_entity": "部分方块受到保护（方块实体）",
   "effortlessbuilding.message.world_border": "部分方块超出了世界边界或建造高度",
+  "effortlessbuilding.message.claim_denied": "领地保护阻止了放置",
   "effortlessbuilding.message.not_operator": "你必须是管理员才能修改服务器配置",
   "effortlessbuilding.message.welcome_message": "感谢使用 Effortless Building！要开始，请按住 %s 打开建造菜单。",
   "effortlessbuilding.message.build_mode_hint": "你已启用一种建造模式！手持方块时，右键单击以选择起始位置。瞄准其他位置后，再次右键单击以建造形状。要停用它，请按住 %s 并选择“禁用”。",

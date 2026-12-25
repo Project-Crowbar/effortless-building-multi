@@ -101,6 +101,7 @@
   "effortlessbuilding.message.too_hard": "Некоторые блоки превысили максимальную твёрдость",
   "effortlessbuilding.message.protected_tile_entity": "Некоторые блоки были защищены (блочные сущности)",
   "effortlessbuilding.message.world_border": "Некоторые блоки находятся за пределами границы мира или высоты строительства",
+  "effortlessbuilding.message.claim_denied": "Защита клейма заблокировала установку",
   "effortlessbuilding.message.not_operator": "Вы должны быть оператором, чтобы изменить настройки сервера",
   "effortlessbuilding.message.welcome_message": "Спасибо, что используете Effortless Building! Чтобы начать, удерживайте %s, чтобы открыть меню строительства.",
   "effortlessbuilding.message.build_mode_hint": "Вы активировали режим строительства! Держа блок в руке, щёлкните правой кнопкой мыши, чтобы выбрать начальную позицию. Наведитесь на другое место и снова щёлкните правой кнопкой мыши, чтобы построить форму. Чтобы отключить режим, удерживайте %s и выберите Отключено.",

@@ -101,6 +101,7 @@
   "effortlessbuilding.message.too_hard": "Algunos bloques superaron la dureza máxima",
   "effortlessbuilding.message.protected_tile_entity": "Algunos bloques estaban protegidos (entidades de bloque)",
   "effortlessbuilding.message.world_border": "Algunos bloques están fuera del borde del mundo o de la altura de construcción",
+  "effortlessbuilding.message.claim_denied": "La protección del reclamo bloqueó la colocación",
   "effortlessbuilding.message.not_operator": "Debes ser operador para cambiar la configuración del servidor",
   "effortlessbuilding.message.welcome_message": "¡Gracias por usar Effortless Building! Para comenzar, mantén pulsado %s para abrir el menú de construcción.",
   "effortlessbuilding.message.build_mode_hint": "¡Has activado un modo de construcción! Con un bloque en la mano, haz clic derecho para elegir la posición inicial. Apunta a otro lugar y vuelve a hacer clic derecho para construir la forma. Para desactivarlo, mantén pulsado %s y selecciona Desactivado.",
